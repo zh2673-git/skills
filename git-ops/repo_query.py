@@ -23,11 +23,32 @@ CLI 用法：python skills/git-ops/repo_query.py <sub>
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+def _repo_root() -> Path:
+    """git 查询的工作目录（被查询的是哪个仓库）。
+
+    为什么不能写死 `parents[2]`：技能既可能装在 `<rsi>/skills/<name>/`，也可能被技能总
+    仓库装到任意 SKILLS_DIR，还可能在总仓库自身里跑——这三种情况下 `parents[2]` 分别是
+    rsi-agent 根、某个无关目录、总仓库根，一概而论就会 `fatal: not a git repository`。
+    故按 GIT_DIR → 从 cwd 逐级向上找 .git → 从本文件逐级向上找，最后才退回旧的层级假设。
+    """
+    env = os.environ.get("GIT_DIR")
+    if env:
+        return Path(env).resolve().parent
+    here = Path(__file__).resolve()
+    for base in (Path.cwd(), here.parent):
+        for cand in (base, *base.parents):
+            if (cand / ".git").exists():
+                return cand
+    # 兜底：沿用旧语义（<rsi>/skills/<name>/ 的安装深度）
+    return here.parents[2]
+
+
+ROOT = _repo_root()
 
 # 统一前缀：关闭路径转义，让中文文件名原样输出（见模块 docstring）。
 GIT = ["git", "-c", "core.quotepath=false"]

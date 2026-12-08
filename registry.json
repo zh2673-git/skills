@@ -212,7 +212,7 @@
    "path": "essence-lens",
    "upstream": "",
    "files": 17,
-   "bytes": 183089,
+   "bytes": 184006,
    "has_tools_json": false
   },
   {
@@ -234,7 +234,7 @@
    "path": "git-ops",
    "upstream": "",
    "files": 4,
-   "bytes": 14137,
+   "bytes": 15069,
    "has_tools_json": true
   },
   {

@@ -34,6 +34,7 @@ import hashlib
 import json
 import os
 import re
+import os
 import sys
 import time
 from dataclasses import dataclass, field
@@ -42,8 +43,25 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent                      # 技能工作区根
-# rsi-agent 根：<rsi>/skills/<skill>/scripts/x.py → parents[3]
-RSI_ROOT = HERE.parents[2] if len(HERE.parents) >= 3 else ROOT
+
+
+def _find_rsi_root() -> Path | None:
+    """rsi-agent 根：以「根下存在 scripts/wechat_api.py」为判据，而不是数 parents 层级。
+
+    为什么不能数层级：本技能既可能装在 `<rsi>/skills/<skill>/scripts/`（parents[2] 对），
+    也可能被技能总仓库装到任意 SKILLS_DIR（parents[2] 指向无关目录），那时按层级找必然
+    找不到平台契约层。按内容找、并支持 RSI_HOME 显式指定，才在两种安装形态下都对。
+    """
+    env = os.environ.get("RSI_HOME")
+    cands = ([Path(env)] if env else []) + [HERE, *HERE.parents]
+    for c in cands:
+        if (c / "scripts" / "wechat_api.py").is_file():
+            return c
+    return None
+
+
+# 兜底沿用旧的层级假设；找不到时下面的 import 会给出可读的 SystemExit 提示
+RSI_ROOT = _find_rsi_root() or (HERE.parents[2] if len(HERE.parents) >= 3 else ROOT)
 
 # 平台契约层在仓库根 scripts/wechat_api.py —— 归属 content-publish（它负责连接平台）。
 # 本文件只管"把一篇稿子变成公众号能收的东西"：版式、图片、自检、校验。
@@ -53,8 +71,9 @@ try:
 except ImportError as _e:      # pragma: no cover
     raise SystemExit(
         f"找不到平台契约层 scripts/wechat_api.py：{_e}\n"
+        f"→ 已从 {HERE} 及其上级按该文件查找，均未命中；"
         "→ 它是 content-publish 的可执行部分，与 scripts/publish.py 同级；"
-        "确认仓库完整后再跑")
+        "若 rsi-agent 装在别处，设环境变量 RSI_HOME 指向其根目录后再跑")
 
 OUT = ROOT / "outputs" / "wechat"     # 历史产物位置；新产物按稿件分目录，见 out_dir()
 API = wxapi.API
