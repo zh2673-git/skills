@@ -1,0 +1,69 @@
+<!-- ============================================================
+study-anything 全自动视频合成骨架（HyperFrames）
+用法：复制本文件 → 替换 {占位符} → 调整时长 → npx hyperframes lint → render
+结构铁律（lint 会拦截）：
+1. 必须是完整 HTML 文档（DOCTYPE/html/head/body 齐全），不能是裸片段
+2. 用到的每个字体家族都要有 @font-face 声明；系统字体用 src: local('字体名')
+3. 时间轴元素（class="clip"）内部禁止再嵌套元素——每个可视元素独立成 clip
+4. 每个 clip 带 data-start / data-duration / data-track-index；轨道按层分配
+5. 动画必须可 seek：GSAP 一律 paused timeline 并挂 window.__timelines
+6. 确定性渲染：frame = floor(time * fps)——禁真实时钟、禁随机数
+7. 时长纪律：总长 30-90 秒，每镜只讲一个点
+============================================================ -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{主题} · 学习卡片</title>
+<style>
+  @font-face { font-family: 'Microsoft YaHei'; src: local('Microsoft YaHei'); }
+  body { margin: 0; background: #1a1a2e; font-family: 'Microsoft YaHei', sans-serif; overflow: hidden; }
+  /* 各轨道元素统一绝对定位；clip 只负责时间，CSS 只负责长相 */
+  h1 { position: absolute; top: 38%; width: 100%; text-align: center; font-size: 96px; color: #fdf8f1; margin: 0; }
+  h2 { position: absolute; top: 36%; width: 100%; text-align: center; font-size: 64px; color: #fdf8f1; margin: 0; }
+  p  { position: absolute; top: 54%; width: 100%; text-align: center; font-size: 44px; color: #f3e0cc; margin: 0; }
+  .sub { position: absolute; bottom: 60px; width: 100%; text-align: center; font-size: 32px; color: #ffffff; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="study-anything" data-start="0" data-width="1920" data-height="1080">
+
+  <!-- 场景 1：标题卡（0-6s）——标题与副标题各是一个 clip -->
+  <h1 id="t1" class="clip" data-start="0" data-duration="6" data-track-index="1">{主题}</h1>
+  <p  id="p1" class="clip" data-start="0" data-duration="6" data-track-index="2">{一句话本质}</p>
+
+  <!-- 场景 2：知识点一（6-{s1end}s） -->
+  <h2 id="t2" class="clip" data-start="6" data-duration="{N}" data-track-index="1">{要点一标题}</h2>
+  <p  id="p2" class="clip" data-start="6" data-duration="{N}" data-track-index="2">{要点一内容，一行}</p>
+
+  <!-- 场景 3：知识点二（{s1end}-{s2end}s） -->
+  <h2 id="t3" class="clip" data-start="{s1end}" data-duration="{N}" data-track-index="1">{要点二标题}</h2>
+  <p  id="p3" class="clip" data-start="{s1end}" data-duration="{N}" data-track-index="2">{要点二内容，一行}</p>
+
+  <!-- 场景 4：结尾检验卡 -->
+  <h1 id="t4" class="clip" data-start="{s2end}" data-duration="6" data-track-index="1">检验一下</h1>
+  <p  id="p4" class="clip" data-start="{s2end}" data-duration="6" data-track-index="2">{一句话检验问题}</p>
+
+  <!-- 字幕轨（track 3，与各场景时间对齐，每镜一条） -->
+  <div id="cap1" class="clip sub" data-start="0" data-duration="6" data-track-index="3">{场景一口播字幕}</div>
+  <div id="cap2" class="clip sub" data-start="6" data-duration="{N}" data-track-index="3">{场景二口播字幕}</div>
+  <div id="cap3" class="clip sub" data-start="{s1end}" data-duration="{N}" data-track-index="3">{场景三口播字幕}</div>
+
+  <!-- 旁白轨（track 9）：src 指向每镜配音（TTS 或录音）；无配音保持注释，勿留空 src -->
+  <!-- <audio class="clip" data-start="0" data-duration="6" data-track-index="9" data-volume="1" src="vo-1.mp3"></audio> -->
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script>
+    // 所有动画进同一条 paused timeline；秒数与 data-start 对齐（进入时刻 + 0.3 起淡入）
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#t1", { opacity: 0, y: 40, duration: 0.8 }, 0.3);
+    tl.from("#p1", { opacity: 0, y: 30, duration: 0.8 }, 0.8);
+    tl.from("#t2", { opacity: 0, y: 40, duration: 0.8 }, 6.3);
+    tl.from("#t3", { opacity: 0, y: 40, duration: 0.8 }, "{s1end+0.3}");
+    tl.from("#t4", { opacity: 0, scale: 0.9, duration: 0.8 }, "{s2end+0.3}");
+    window.__timelines = window.__timelines || {};
+    window.__timelines["study-anything"] = tl;
+  </script>
+</div>
+</body>
+</html>

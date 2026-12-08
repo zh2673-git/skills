@@ -1,0 +1,64 @@
+{
+  "name": "video-subtitle",
+  "version": "0.1.0",
+  "status": "active",
+  "description": "从 B站/抖音/YouTube/快手/小红书/视频号 提取字幕或逐字稿：先探平台字幕轨（B站需登录态 cookies.txt），拿不到就抽音频跑本地 faster-whisper 出 srt/txt；视频号无播放地址无字幕轨时改录系统声音回环再转写。",
+  "triggers": [
+    "提取视频字幕 / 视频转文字稿 / 做逐字稿",
+    "B站/抖音/YouTube/快手/小红书 字幕下载",
+    "视频号怎么提取字幕（拿不到链接）",
+    "录音转文字 / 系统声音录制转写"
+  ],
+  "inputs": [
+    "视频页面 URL（B站/YouTube/抖音/快手/小红书）",
+    "或本地音频/视频文件路径（action=asr 直喂）",
+    "B站等受限平台需要浏览器扩展导出的 cookies.txt",
+    "视频号场景需要先用 outputs/rec_system_audio.py 录出 wav"
+  ],
+  "outputs": [
+    "<home>/downloads/<name>.srt / .txt / .json",
+    "后台任务日志 <home>/jobs/<job>.log",
+    "录音 wav（视频号回环路线）"
+  ],
+  "acceptance": [
+    {
+      "id": "a1",
+      "criterion": "srt 存在且至少 1 条带 '-->' 的 cue；chars 落在每分钟语音 150-250 字的合理区间",
+      "check": "assert"
+    },
+    {
+      "id": "a2",
+      "criterion": "失败必须区分 NEED_LOGIN / NO_SUBTITLE_TRACK / SUBTITLE_TOO_SHORT，不得把 <50 字的空 vtt 当成品交付",
+      "check": "assert"
+    },
+    {
+      "id": "a3",
+      "criterion": "交付时说明走了哪条路线（平台字幕 / ASR / 哪个模型）；正式交付不得用 tiny",
+      "check": "judge"
+    },
+    {
+      "id": "a4",
+      "criterion": "视频号必须诚实回答：无字幕轨、只能本地 ASR；不得承诺能下视频号视频",
+      "check": "assert"
+    }
+  ],
+  "requires": [
+    "pyaudiowpatch + numpy（视频号回环录音）",
+    "ffmpeg（audio 抽轨）",
+    "yt-dlp（probe/subs/audio）",
+    "ctranslate2==4.5.0 + faster-whisper==1.0.3 + requests（独立 venv）"
+  ],
+  "handoff": [
+    "board:cmd-check",
+    "video-subtitle:asr（其它技能的音频下游）"
+  ],
+  "verification": "verified",
+  "source_level": "record",
+  "created_at": "2026-12-04",
+  "parent": null,
+  "legacy": false,
+  "source": {
+    "path": "真实任务 T-20261204-20；实测 = 440Hz 录回 439.9Hz / TTS 9s → small 逐字一致 / 视频号三重字幕扫描 0 命中",
+    "imported_at": "2026-12-04"
+  }
+}

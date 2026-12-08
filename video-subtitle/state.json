@@ -1,0 +1,17 @@
+{
+  "skill": "video-subtitle",
+  "status": "active",
+  "updated_at": "2026-12-04T14:31:14+08:00",
+  "active_version": "0.1.0",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "score": 1.0,
+      "signals": [
+        "E3"
+      ],
+      "at": "2026-12-04T14:31:14+08:00"
+    }
+  ],
+  "last_promoted_at": "2026-12-04T14:31:14+08:00"
+}

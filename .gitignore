@@ -1,0 +1,25 @@
+# 机器本地产物 —— 不是技能本体，不进仓库
+outputs/
+config/
+.scratch/
+.rsi/
+gen-scenes/
+projects/
+node_modules/
+__pycache__/
+.venv/
+venv/
+dist/
+.pytest_cache/
+*.bak
+*.bak_*
+*.patchbak
+*.log
+*.pyc
+*.tmp
+*~
+
+# 大文件二进制：p5.min.js 这类第三方运行时随技能分发，其余一概拒绝
+*.mp4
+*.mov
+*.prores

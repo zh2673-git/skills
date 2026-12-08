@@ -1,0 +1,46 @@
+[
+  {
+    "name": "subtitle_extract",
+    "description": "Extract subtitles or a transcript from a video (Bilibili / YouTube / Douyin / Kuaishou / Xiaohongshu / local file). Four-stage pipeline you can run whole or piecewise: `probe` (does the platform have a subtitle track? returns platform|none-anonymous|none), `subs` (download platform .srt/.txt; errors NEED_LOGIN vs NO_SUBTITLE_TRACK vs SUBTITLE_TOO_SHORT are distinguished), `audio` (pull a 16kHz mono wav, anonymous-friendly, supports start/end slicing), `asr` (local faster-whisper transcribe -> srt/txt/json), plus `run` (probe -> subs -> fallback audio+asr in one shot), `setup` (build an isolated venv; never pollutes the global interpreter), `doctor` (yt-dlp/ffmpeg/venv/model health) and `status` (poll a detached job). Always call `probe` first: when a platform subtitle track exists it is both faster and better than ASR. `vad` defaults to FALSE on purpose (Silero VAD segfaults on some builds). Logged-in platforms such as Bilibili need a cookies.txt exported by a browser extension - --cookies-from-browser is known to fail on locked/DPAPI-protected stores.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "doctor | setup | probe | subs | audio | asr | run | status"
+        },
+        "url": {
+          "type": "string",
+          "description": "Video page URL (probe/subs/audio/run). Local file paths are accepted for audio/asr."
+        },
+        "cookies": {
+          "type": "string",
+          "description": "Absolute path to a Netscape cookies.txt. Required for Bilibili subtitles (SESSDATA) and most Douyin/Kuaishou/Xiaohongshu downloads."
+        },
+        "name": {
+          "type": "string",
+          "description": "Output basename (defaults to the video id). Artifacts land in <home>/downloads."
+        },
+        "start": {"type": "number", "description": "Slice start in seconds (audio/run)."},
+        "end": {"type": "number", "description": "Slice end in seconds (audio/run)."},
+        "audio": {"type": "string", "description": "Existing wav/mp3 path for action=asr."},
+        "model": {
+          "type": "string",
+          "description": "faster-whisper model: tiny (pipeline smoke test only) | small (default, deliverable) | medium | large-v3"
+        },
+        "language": {"type": "string", "description": "ISO language code, e.g. zh / en. Omit for auto-detect."},
+        "vad": {
+          "type": "boolean",
+          "description": "Silero VAD filter. Default false - enabling it is a known segfault (0xC0000005) on some ctranslate2/onnx builds."
+        },
+        "detach": {
+          "type": "boolean",
+          "description": "Run the long stage as a detached job and return immediately; poll with action=status. Default true for asr/run."
+        },
+        "job": {"type": "string", "description": "Job name for action=status."}
+      },
+      "required": ["action"]
+    },
+    "exec": {"cmd": ["python", "exec_subtitle.py"], "timeout_secs": 600}
+  }
+]
