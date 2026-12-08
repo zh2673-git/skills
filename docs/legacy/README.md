@@ -32,6 +32,13 @@ README 记录了技能的定位与设计主张，是技能正文之外唯一的�
 3. **剥掉机器绝对路径**：`skill.json` 里的 `source.path` 形如
    `d:/ZH/vibe code/skills/tool/...`，是本机安装位置，随仓库走没有意义。
 
+## 关于留档文件里的旧仓库链接
+
+留档文件是**原文照搬**，因此里面的 `github.com/zh2673-git/<原仓库>` 链接与 `git clone` 命令
+现在都是死链。这不是遗漏，是刻意不改：留档的价值在于保持原样，改了就不可核对。
+要装这些技能，用本仓库：`git clone https://github.com/zh2673-git/skills`。
+同样地，`deepseek-paper/docs/` 下两篇案例论文正文里出现的旧仓库地址也保持原文。
+
 ## 相关
 
 - `make-video` **没有**并入：它是独立的 npm 工程（296 文件、13 GB 运行资产），
