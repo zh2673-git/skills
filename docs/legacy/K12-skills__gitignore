@@ -1,0 +1,6 @@
+# 会话导出产物（用户显式导出的临时文件，不入库）
+*/exports/
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "result": {
+    "file": "outputs\\deepseek-paper-paper\\04-论文.md",
+    "genre": "M",
+    "chars": 25955,
+    "sections": [
+      "1:PaperPipe: An Evidence-Gated Pipeline for DeepSeek-Style Technical Reporting",
+      "2:Abstract",
+      "2:1 Introduction",
+      "3:1.1 Summary of Evaluation Results",
+      "2:2 Approach",
+      "3:2.1 Overview: the order is the mechanism",
+      "3:2.2 Evidence Ledger: making every number traceable",
+      "3:2.3 Five-Line Mining: one point per line",
+      "3:2.4 Deterministic Gates: turning style into a predicate",
+      "3:2.5 Tool-Rendered Artifacts: one home for every number",
+      "2:3 Implementation",
+      "2:4 Evaluation",
+      "3:4.1 Settings",
+      "3:4.2 Ablation of gate groups",
+      "3:4.3 What the numbers do not show",
+      "2:5 Discussion",
+      "3:5.1 Unsuccessful Attempts",
+      "3:5.2 Dialogue: what the gates cannot see",
+      "2:6 Conclusion, Limitations, and Future Directions",
+      "2:References",
+      "2:Appendix A Contributions and Acknowledgments",
+      "2:Appendix B Fault-Injection Cases",
+      "2:Appendix C Gate Definitions"
+    ],
+    "gates": [
+      {
+        "id": "G1",
+        "pass": true,
+        "detail": "摘要内『分数 on benchmark』2 处（需≥2）"
+      },
+      {
+        "id": "G2",
+        "pass": true,
+        "detail": "total parameters=True, activated=True"
+      },
+      {
+        "id": "G3",
+        "pass": true,
+        "detail": "GPU hours=True, tokens=True"
+      },
+      {
+        "id": "G4",
+        "pass": true,
+        "detail": "摘要末句含开源/链接=True"
+      },
+      {
+        "id": "G5",
+        "pass": true,
+        "detail": "标记=True, 分组=4(需2-8，形如『阶段: 口号』), bullet=8"
+      },
+      {
+        "id": "G6",
+        "pass": true,
+        "detail": "导览段=True, Section 引用=5次, 最大章号=6, 引用最大=6"
+      },
+      {
+        "id": "G7",
+        "pass": true,
+        "detail": "独立RelatedWork=无, Limitations=True, 体裁=M"
+      },
+      {
+        "id": "G8",
+        "pass": true,
+        "detail": "图1张(短caption:无), 表4个(带口径声明:4)"
+      },
+      {
+        "id": "G9",
+        "pass": true,
+        "detail": "失败申报=True, 成本口径澄清=True"
+      },
+      {
+        "id": "G10",
+        "pass": true,
+        "detail": "禁用词=无, SOTA 0 处/带范围 0 处"
+      },
+      {
+        "id": "G11",
+        "pass": true,
+        "detail": "未被正文引用: 无"
+      },
+      {
+        "id": "G12",
+        "pass": true,
+        "detail": "比较级断言 0 处, 账本 compare 证据 2 条"
+      }
+    ],
+    "failed": [],
+    "verdict": "PASS",
+    "style_fingerprint": {
+      "remarkably": 0,
+      "notably": 0,
+      "consistently": 0,
+      "meticulously": 0,
+      "substantial": 0,
+      "impressive": 0,
+      "top-tier": 0,
+      "Firstly": 2,
+      "Secondly": 2,
+      "Furthermore": 1,
+      "Moreover": 0
+    },
+    "_strict": true
+  }
+}

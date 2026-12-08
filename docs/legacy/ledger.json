@@ -1,0 +1,58 @@
+[
+ {
+  "repo": "project-dev-skill",
+  "clone": "project-dev-skill",
+  "head": "de617749aa7c7a1a9d7915da887b1601adbb9227",
+  "head_subject": "2026-11-14 fix(skill): 修 SKILL.md GBK 脏尾 + tdd 回流 unittest/超时回收 + 补安装约定",
+  "files": [
+   "project-dev-skill__README.md",
+   "project-dev-skill__LICENSE",
+   "project-dev-skill__gitignore"
+  ],
+  "mapping": "skills/project-dev → project-dev/ ；skills/repo-explorer → repo-explorer/ ；skills/tdd → tdd/"
+ },
+ {
+  "repo": "classical-lens-skill",
+  "clone": "classical-lens-repo",
+  "head": "e24c6cb87538c5116616bc4b8c5ecafbc5719dd9",
+  "head_subject": "2026-11-13 feat: classical-lens 经典多视角技能首版（v1.0.0）",
+  "files": [
+   "classical-lens-skill__README.md"
+  ],
+  "mapping": "全部内容 → classical-lens/"
+ },
+ {
+  "repo": "law-application-skill",
+  "clone": "law-application",
+  "head": "113bd2e3f26d188c0bb9ac891d061b3dd13b6db9",
+  "head_subject": "2026-11-12 feat: law-application 技能首版（v1.0.0）",
+  "files": [
+   "law-application-skill__README.md",
+   "law-application-skill__gitignore"
+  ],
+  "mapping": "全部内容 → law-application/"
+ },
+ {
+  "repo": "deepseek-paper",
+  "clone": "deepseek-paper",
+  "head": "2f162570218b32708f4e1b66fda207909e931f80",
+  "head_subject": "2026-11-11 feat(case): 第二篇案例论文——把期刊作者指南借进风格门禁",
+  "files": [
+   "deepseek-paper__README.md",
+   "deepseek-paper__LICENSE",
+   "deepseek-paper__gitignore"
+  ],
+  "mapping": "技能本体 → deepseek-paper/ ；docs/ 两篇案例论文 → deepseek-paper/docs/"
+ },
+ {
+  "repo": "K12-skills",
+  "clone": "K12-skills",
+  "head": "3b4acedb37b374868e4d53c1c69d59333d1ab3b7",
+  "head_subject": "2026-10-04 chore: 移除已发布至 Release 的临时 notes 文件",
+  "files": [
+   "K12-skills__README.md",
+   "K12-skills__gitignore"
+  ],
+  "mapping": "math-mind/ yuwen-mind/ yingyu-mind/ → hub 同名三个技能"
+ }
+]

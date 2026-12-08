@@ -9,6 +9,11 @@ rsi-agent 全部技能（内置 + 用户）的**单一事实源**。任何 agent
 于是出现双向漂移（`make-video` 的 `skills/` 比独立仓库新了 16 天，而独立仓库又有一批 `skills/` 里没有的
 `scripts/`）。一个技能两处真相，就必然有一处是旧的。
 
+并库完成后，那些独立仓库已全部删除（`project-dev-skill` / `classical-lens-skill` /
+`law-application-skill` / `deepseek-paper` / `K12-skills`），内容与出处留档在
+[`docs/legacy/`](docs/legacy/README.md)。删掉的只是「同一技能的第二个副本」这个隐患，不是历史——
+删除前的提交号、每个文件搬到哪、合并时做了哪些规范化，都记在那份台账里。
+
 现在只有一处：**本仓库**。`rsi-agent/skills/` 是它的内置子集，用 `scripts/sync_skills.py` 单向同步，
 `--check` 报漂移即红。
 
@@ -23,6 +28,8 @@ rsi-agent 全部技能（内置 + 用户）的**单一事实源**。任何 agent
 registry.json         # 机器可读索引：name/origin/version/description/upstream/files/bytes
 install.py            # 安装器：把一个技能目录复制到 $SKILLS_DIR
 THIRD-PARTY.md        # 第三方技能与许可证
+LICENSE               # MIT
+docs/legacy/          # 已退役独立仓库的留档（README/LICENSE/.gitignore + 出处台账）
 ```
 
 ## `origin` 决定它是内置还是用户件
@@ -102,6 +109,11 @@ set SKILLS_DIR=D:\my-skills
 
 `make-video` 是唯一例外：它是 296 文件的独立 npm 工程，有自己的 tag 与 release，`SKILL.md` 声明自己是
 唯一发布源。本仓库只放它的**安装指引**（`make-video.md`），不复制文件——否则就是第三份副本。
+它的独立仓库因此**保留**，不在上面那批被删的仓库里。
+
+`essence-workshop` 同样保留：它是 745 文件的四层框架集合（认知 / 内容框架 / 形式 / 工作流，
+含 17 个蒸馏人物技能与律所工作流），与本仓库的 `essence-lens`（单个辨析写作技能）不是同一技能的
+新旧两版，不能互相替代。
 
 ## 第三方技能
 

@@ -1,0 +1,16 @@
+{
+  "kind": "table",
+  "id": "payload",
+  "caption_lead": "Payload composition of the pipeline.",
+  "caption_tail": "Files and bytes are counted on the released tree and the shares are rounded to one decimal place. The registry is read on demand rather than per step, so its share of the payload is not its share of the activated context. Because the rows carry different file counts, no cell is marked as best, and shares within 0.1 points are at the same level.",
+  "columns": ["Area", "Files", "Bytes", "Share (%)"],
+  "highlight": {"best": false, "second": false},
+  "rows": [
+    ["Registry", "5", "65793", "40.7"],
+    ["References", "6", "35467", "21.9"],
+    ["Tools", "4", "29197", "18.1"],
+    ["Templates", "5", "12566", "7.8"],
+    ["Evaluations", "3", "18716", "11.6"]
+  ],
+  "footnotes": ["Totals are 23 files and 161,739 bytes; the five shares sum to 100.1 because of rounding."]
+}
