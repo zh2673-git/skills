@@ -1,6 +1,6 @@
 {
  "name": "zh2673-git/skills",
- "commit": "f024a23ac1a4393b44d2930a57d6a83c5f24c67a",
+ "commit": "4ab9f5fa0bc9019c09daefaa49b5210b8ac12817",
  "hash_algo": "tree-v1",
  "description": "技能总仓库：rsi-agent 内置技能 + 全部用户技能的单一事实源",
  "install": "python install.py --all（目标目录取 --to / $SKILLS_DIR / <rsi-agent>/skills）",
