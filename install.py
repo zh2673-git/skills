@@ -18,10 +18,12 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -71,6 +73,51 @@ def target_dir(explicit: str | None) -> Path:
         "        （缺省目标是 <rsi-agent>/skills，但当前目录不像 rsi-agent 根）")
 
 
+# ── 树哈希（tree-v1）─────────────────────────────────────────────────────────────
+# 安装通道的校验依据：registry.json 里每条技能带一个 sha256，应用内安装时复算比对。
+#
+# 算法必须对换行/BOM 不敏感，否则 Windows checkout 与 codeload 的 tar.gz 会算出不同值，
+# 校验要么永远失败、要么只能被关掉（关掉就等于没有校验）。故先规范化再逐文件哈希。
+#
+#   tree-v1 = sha256( "\n".join(f"{rel}\0{sha256(norm(content)).hexdigest()}" for rel in sorted) )
+#
+# 文件集合 = copy_skill 会复制的那些（同 SKIP_DIRS / SKIP_FILE_RE 规则）——
+# 覆盖了不复制的东西，等于给用户装完就对不上的哈希。
+HASH_ALGO = "tree-v1"
+
+
+def _norm_bytes(raw: bytes) -> bytes:
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
+    return raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def _walk_files(root: Path) -> dict[str, Path]:
+    """copy_skill 视角下的技能文件集合（rel posix 路径 -> 绝对路径）。"""
+    out: dict[str, Path] = {}
+    for dp, dn, fn in os.walk(root):
+        dn[:] = [d for d in dn if d not in SKIP_DIRS]
+        rel_dir = os.path.relpath(dp, root)
+        for f in fn:
+            if SKIP_FILE_RE.search(f):
+                continue
+            rel = f if rel_dir == "." else os.path.join(rel_dir, f)
+            out[rel.replace("\\", "/")] = Path(dp) / f
+    return out
+
+
+def tree_sha256(root: Path) -> str:
+    """规范化后的整树哈希（tree-v1）。与 rsi-agent scripts/skill_install.py 同算法。"""
+    h = hashlib.sha256()
+    files = _walk_files(root)
+    for i, rel in enumerate(sorted(files)):
+        if i:
+            h.update(b"\n")
+        fh = hashlib.sha256(_norm_bytes(files[rel].read_bytes())).hexdigest()
+        h.update(rel.encode("utf-8") + b"\x00" + fh.encode("ascii"))
+    return h.hexdigest()
+
+
 def copy_skill(src: Path, dst: Path) -> tuple[int, int]:
     dst.mkdir(parents=True, exist_ok=True)
     n = size = 0
@@ -108,6 +155,16 @@ def same_tree(a: Path, b: Path) -> bool:
     return True
 
 
+def head_commit() -> str:
+    """本仓库当前 HEAD；取不到就空串（registry 仍可用，但安装通道会拒绝按 commit 取包）。"""
+    try:
+        r = subprocess.run(["git", "-C", str(HUB), "rev-parse", "HEAD"],
+                           capture_output=True, text=True, timeout=10)
+        return r.stdout.strip() if r.returncode == 0 else ""
+    except Exception:
+        return ""
+
+
 def reindex() -> dict:
     skills = discover()
     rows = []
@@ -132,10 +189,16 @@ def reindex() -> dict:
             "files": files,
             "bytes": size,
             "has_tools_json": (path / "tools.json").is_file(),
+            # 安装通道校验依据（tree-v1，见文件头部说明）
+            "sha256": tree_sha256(path),
         })
     rows.sort(key=lambda r: (r["origin"] != "preset", r["name"]))
     payload = {
         "name": "zh2673-git/skills",
+        # 安装通道按 commit 取包（不按 main）：registry 声明自己在哪个提交上生成，
+        # 客户端就用那个提交的 tarball——否则「先看 registry 再下 main」是 TOCTOU。
+        "commit": head_commit(),
+        "hash_algo": HASH_ALGO,
         "description": "技能总仓库：rsi-agent 内置技能 + 全部用户技能的单一事实源",
         "install": "python install.py --all（目标目录取 --to / $SKILLS_DIR / <rsi-agent>/skills）",
         "count": len(rows),

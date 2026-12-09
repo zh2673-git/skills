@@ -1,5 +1,7 @@
 {
  "name": "zh2673-git/skills",
+ "commit": "f024a23ac1a4393b44d2930a57d6a83c5f24c67a",
+ "hash_algo": "tree-v1",
  "description": "技能总仓库：rsi-agent 内置技能 + 全部用户技能的单一事实源",
  "install": "python install.py --all（目标目录取 --to / $SKILLS_DIR / <rsi-agent>/skills）",
  "count": 50,
@@ -15,7 +17,8 @@
    "upstream": "",
    "files": 14,
    "bytes": 45170,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "2b8feea0b63f8caf2934d7716a3b45cfe31c8995fde9912ece829eb7ee0a4432"
   },
   {
    "name": "media-gen",
@@ -26,7 +29,8 @@
    "upstream": "",
    "files": 14,
    "bytes": 123350,
-   "has_tools_json": true
+   "has_tools_json": true,
+   "sha256": "837761338c4dbad487a03f6496c19a0f63df996813561cddc18d5301dfcb98cd"
   },
   {
    "name": "project-dev",
@@ -37,7 +41,8 @@
    "upstream": "",
    "files": 8,
    "bytes": 61659,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "ecb7bcc99c71922497002dab35ccc4229ba30da994a67a19d7017c373fb59be3"
   },
   {
    "name": "repo-explorer",
@@ -48,7 +53,8 @@
    "upstream": "",
    "files": 3,
    "bytes": 5896,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "c1db62217805d8e0c7f5d3d21b0619b03190dd3b3f0dd5eab15dbc5f3cfb8b52"
   },
   {
    "name": "rsi-steward",
@@ -59,7 +65,8 @@
    "upstream": "",
    "files": 8,
    "bytes": 11687,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "eaeab27933c6e0d1935940c766bef2a29bee56d8f9992d41df4bbcf2e06f818b"
   },
   {
    "name": "skill-eval",
@@ -70,7 +77,8 @@
    "upstream": "",
    "files": 7,
    "bytes": 6985,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "c5f99ecd9c68ef57a80d8d340c8ea2a1f78904f7faf3f596323617ee861f246f"
   },
   {
    "name": "tdd",
@@ -81,7 +89,8 @@
    "upstream": "",
    "files": 5,
    "bytes": 13511,
-   "has_tools_json": true
+   "has_tools_json": true,
+   "sha256": "4a6d27c84d368bc0eed86103e74e4c4af48059c3de486b6c0208df82bf0d30ba"
   },
   {
    "name": "web-research",
@@ -92,7 +101,8 @@
    "upstream": "",
    "files": 2,
    "bytes": 2812,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "4e70de688b03d821e1a723ce52d8e633d41b0a5c68b9ecdc90ab308c8e7c1f8c"
   },
   {
    "name": "3d-chladni-render",
@@ -103,7 +113,8 @@
    "upstream": "",
    "files": 3,
    "bytes": 17743,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "ba415f5d7e5948ad889118a0ae9269bc40c63031c3d3aa7c9a25d17045e0aa6a"
   },
   {
    "name": "brand-launch-video-star",
@@ -114,7 +125,8 @@
    "upstream": "",
    "files": 9,
    "bytes": 26592,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "950ca92f35fbe0ba422b3cc9a4061dc29a2db8dfc3e4c7c673d20393d1088cb7"
   },
   {
    "name": "classical-lens",
@@ -125,7 +137,8 @@
    "upstream": "",
    "files": 15,
    "bytes": 173145,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "4ed46ceb5d751f88cc92fc51b11f863948bbecb5fa2c320ca11ab838d098a9a1"
   },
   {
    "name": "claude-typer",
@@ -136,7 +149,8 @@
    "upstream": "",
    "files": 3,
    "bytes": 17459,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "dae920979e053729c013d949f9d76f8e381def57f6ad151d0e00d96ec9a73848"
   },
   {
    "name": "colorize",
@@ -147,7 +161,8 @@
    "upstream": "",
    "files": 8,
    "bytes": 695321,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "1056ade23e5f312479549d731a751970cd5efff54d3f84906e6b358c788aed66"
   },
   {
    "name": "content-publish",
@@ -158,7 +173,8 @@
    "upstream": "",
    "files": 1,
    "bytes": 12541,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "47c6712f2212991d651aaedd924a1e5e66a8370d61d93a169456c1fa5fdcca71"
   },
   {
    "name": "courseware-standard",
@@ -169,7 +185,8 @@
    "upstream": "",
    "files": 25,
    "bytes": 160241,
-   "has_tools_json": true
+   "has_tools_json": true,
+   "sha256": "293c020b19b4f4f3e60aae6cf080e491587dc3b0f0e0f372f2665a45f2abede3"
   },
   {
    "name": "deep-research",
@@ -180,7 +197,8 @@
    "upstream": "",
    "files": 2,
    "bytes": 9344,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "0dbef65c358913bd3dfaa2837bf963667c92cd194f25b9cf2cec5090874938d8"
   },
   {
    "name": "deepseek-paper",
@@ -191,7 +209,8 @@
    "upstream": "",
    "files": 80,
    "bytes": 1045940,
-   "has_tools_json": true
+   "has_tools_json": true,
+   "sha256": "828d6e690dee6b3bc4f7ae944ba8f281f8daca8721714ae8059d6c8ebaadf0a1"
   },
   {
    "name": "disney-animation-rule-skill",
@@ -202,7 +221,8 @@
    "upstream": "",
    "files": 4,
    "bytes": 18166,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "4f505644078e50b3105928c81c85f70de4e8b708211bb32632a31f504c000453"
   },
   {
    "name": "essence-lens",
@@ -213,7 +233,8 @@
    "upstream": "",
    "files": 17,
    "bytes": 184006,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "b222227fcd61f8800704c3ef1004dec312142d98c953f16ef5b48d347b95624e"
   },
   {
    "name": "fisheye-motion",
@@ -224,7 +245,8 @@
    "upstream": "",
    "files": 2,
    "bytes": 6449,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "6978757e0958a690c0e32f5fb80547b107b21ee9577f7f3940380ed7a8a1b443"
   },
   {
    "name": "git-ops",
@@ -235,7 +257,8 @@
    "upstream": "",
    "files": 4,
    "bytes": 15069,
-   "has_tools_json": true
+   "has_tools_json": true,
+   "sha256": "9fbb9c64c5ea237870f90f5d1fa2a3429b8c128603d3eaab1674f33103ad58a4"
   },
   {
    "name": "law-application",
@@ -246,7 +269,8 @@
    "upstream": "",
    "files": 18,
    "bytes": 103075,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "fe40f9a43527623990d07fbc6f6d8eeae84ce16084e5d2bab41c535ee2a15ab7"
   },
   {
    "name": "light-spotlight-render",
@@ -257,7 +281,8 @@
    "upstream": "",
    "files": 4,
    "bytes": 12245,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "36632dc88f611e54397a661bc55dd64d8e73a0b00b7f5f6b21427b3e325e560e"
   },
   {
    "name": "math-mind",
@@ -268,7 +293,8 @@
    "upstream": "",
    "files": 10,
    "bytes": 89866,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "50b4a3324d4d3c4417ef706546985b56f2a364a4e2f5ae15b5988cb9aab4d8df"
   },
   {
    "name": "memory-recall",
@@ -279,7 +305,8 @@
    "upstream": "",
    "files": 1,
    "bytes": 3241,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "5a37f0394e2fd29069331437b6d3e909ebd9cb223bb95752d6d32ef25b9257da"
   },
   {
    "name": "my-mind",
@@ -290,7 +317,8 @@
    "upstream": "",
    "files": 11,
    "bytes": 62092,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "90c52c755859248b2603b0c42ad1112bfa04761c7cb91b082e87ff46a3fd87dc"
   },
   {
    "name": "output-lens",
@@ -301,7 +329,8 @@
    "upstream": "",
    "files": 12,
    "bytes": 63426,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "b5eb06876e29e7865b861d247086a3eb8545016af4ada4b4b7d9b06677e47281"
   },
   {
    "name": "pc-perf-doctor",
@@ -312,7 +341,8 @@
    "upstream": "",
    "files": 6,
    "bytes": 11961,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "73a2f9375ffdeac93b030d1797b6e3a74c0a97263557b17e82853aeb143b22db"
   },
   {
    "name": "perspective-illusion",
@@ -323,7 +353,8 @@
    "upstream": "",
    "files": 23,
    "bytes": 4535743,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "aac20d0ad52a227afacaa6fda01fab6e1d7a751ddc9c3c4e033aeb42e0d70b2c"
   },
   {
    "name": "pixel2motion",
@@ -334,7 +365,8 @@
    "upstream": "",
    "files": 17,
    "bytes": 163064,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "5b00df47a44d1e6730c0aaf719cea2f725d9e60b1ad0d4e85b299058ed1168a6"
   },
   {
    "name": "pptx-replicate",
@@ -345,7 +377,8 @@
    "upstream": "",
    "files": 19,
    "bytes": 58114,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "5e90dbff3deea85612a2a59c2c62c738335868b6d6a0e8f93db670322f3be29c"
   },
   {
    "name": "printed-curtain-render",
@@ -356,7 +389,8 @@
    "upstream": "",
    "files": 14,
    "bytes": 1102954,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "148bd1c8d8d095d98208ac335a102129eeafdefad9ccd5b165c0d91276410ed9"
   },
   {
    "name": "procedural-fish-render",
@@ -367,7 +401,8 @@
    "upstream": "",
    "files": 2,
    "bytes": 6817,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "8fbcac92e3078375c182868b097a8affd3cf65ce0214a2160dca0a2d7d4d66ce"
   },
   {
    "name": "remotion-3d-ticker",
@@ -378,7 +413,8 @@
    "upstream": "",
    "files": 2,
    "bytes": 6752,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "a938ceef127d6a8cd3640b19879d19c10c5ee995686638589627f98212a0a1be"
   },
   {
    "name": "remotion-candlestick",
@@ -389,7 +425,8 @@
    "upstream": "",
    "files": 1,
    "bytes": 8487,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "3fad29e8911ebcb36ba98373467cc013c668292e6614201f2ee4976d4df031d5"
   },
   {
    "name": "remotion-vinyl-player",
@@ -400,7 +437,8 @@
    "upstream": "",
    "files": 2,
    "bytes": 11331,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "68f182b83e9e52e77e1ba525decbc85c0c0d2d3455f3b565fcd485d8cfa04b58"
   },
   {
    "name": "root-to-family-oracle",
@@ -411,7 +449,8 @@
    "upstream": "",
    "files": 11,
    "bytes": 140989,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "afc84ecda5b3798d3d9189fe5d836d007d6102ad42ef670d22375da35fe98ec8"
   },
   {
    "name": "rsi-board",
@@ -422,7 +461,8 @@
    "upstream": "",
    "files": 3,
    "bytes": 27160,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "7c72e3aa5b90c332f3edd25e1295a651421cd300fa8ef938bf32639821ef27ac"
   },
   {
    "name": "ruler-progress-render",
@@ -433,7 +473,8 @@
    "upstream": "",
    "files": 2,
    "bytes": 5245,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "00de16cd97161c13f02f6289e3365c5288604235e537e54b376540e735c9bb52"
   },
   {
    "name": "secretary",
@@ -444,7 +485,8 @@
    "upstream": "",
    "files": 3,
    "bytes": 11155,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "6a77accae5cbaab06dbea9b065643c18ff4df662b44e4c7e856a31295dbb3e92"
   },
   {
    "name": "spoken-lens",
@@ -455,7 +497,8 @@
    "upstream": "",
    "files": 15,
    "bytes": 93270,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "8f91ce35846199745e57359c0d807447f050c7bdf665c57bd5674fe6de63ca85"
   },
   {
    "name": "study-anything",
@@ -466,7 +509,8 @@
    "upstream": "",
    "files": 14,
    "bytes": 85247,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "8a11adc6277692d9a15d22427c79aab47a2f8985dd6113bd87e7860d2ba9d21f"
   },
   {
    "name": "teach-material",
@@ -477,7 +521,8 @@
    "upstream": "",
    "files": 2,
    "bytes": 8000,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "04df244340faeb6918283bfe4951c2aa68a1b8ecdefed9ef183abb2f100d0122"
   },
   {
    "name": "threejs-earth-render",
@@ -488,7 +533,8 @@
    "upstream": "",
    "files": 3,
    "bytes": 19135,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "feb0de0c21dc9e15982f5902b25f4b10173a5e69243261f5c542f32b6d9499dc"
   },
   {
    "name": "trace-analysis",
@@ -499,7 +545,8 @@
    "upstream": "",
    "files": 4,
    "bytes": 21999,
-   "has_tools_json": true
+   "has_tools_json": true,
+   "sha256": "e071e7e4f9813e2003b9a9f3e95385ce4d188d90107a03a38dada0f508fb34b7"
   },
   {
    "name": "unslop",
@@ -510,7 +557,8 @@
    "upstream": "",
    "files": 16,
    "bytes": 1447351,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "c82ff58ef92d664f929763ba8e4b9de13a8e4553c76e06d65573e73fdc1b6793"
   },
   {
    "name": "video-subtitle",
@@ -521,7 +569,8 @@
    "upstream": "",
    "files": 7,
    "bytes": 46161,
-   "has_tools_json": true
+   "has_tools_json": true,
+   "sha256": "91956b6cd3977eac2d6951d45a390c0bd10734622f60f633a7f25e428ec6a8c5"
   },
   {
    "name": "wechat-2d-render",
@@ -532,7 +581,8 @@
    "upstream": "",
    "files": 2,
    "bytes": 6235,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "8586bd1c7066c62f9009d94fd17d110b0f9f0a662bd3a00ab5a23010522cae2c"
   },
   {
    "name": "yingyu-mind",
@@ -543,7 +593,8 @@
    "upstream": "",
    "files": 7,
    "bytes": 49914,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "eedbae5b37e227f66c6431db8598dae5a0e1e9aa08c1bd618be71711e508c7dd"
   },
   {
    "name": "yuwen-mind",
@@ -554,7 +605,8 @@
    "upstream": "",
    "files": 9,
    "bytes": 62345,
-   "has_tools_json": false
+   "has_tools_json": false,
+   "sha256": "2effae9007537fbf26e78ddeae87a4df688ecfe9080f02fe4f39d5a96f88c55d"
   }
  ]
 }
